@@ -39,7 +39,14 @@ const PRESETS = {
             light(GREEN, { dia: 190, timing: 425 }),
             light(BLUE, { dia: 190, timing: 475, opacity: 0.75, zindex: 5 }),
         ],
-        leaving: { leave: 'position', across: 11, down: 11, drift: 4300 },
+        leaving: {
+            leave: 'position',
+            across: 8.3,
+            acrossUnit: 'em',
+            down: 8.3,
+            downUnit: 'em',
+            drift: 4300,
+        },
     },
     'Plugin defaults': {
         lights: [
@@ -179,7 +186,11 @@ const HUE_STEP = 15
 const PREVIEW_TIME = 2000
 // The page needs this for the searchlights to be seen
 const CSS = `<style>
-    /* The searchlights need some height, and a background to blend with */
+    /* SearchLights adds a few basic
+       styles, which your own CSS can
+       override. At a minimum, the page
+       needs some height, and a
+       background to blend with. */
     body {
         min-height: 100vh;
         background: #222;
