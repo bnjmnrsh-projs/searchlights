@@ -1,9 +1,8 @@
 # searchlights.js demo
 
-Live demos of [searchlights.js](https://github.com/bnjmnrsh/searchlights), a vanilla JavaScript plugin that turns your pointer into an array of searchlights:
+A [live demo](https://bnjmnrsh-projs.github.io/searchlights/) of [searchlights.js](https://github.com/bnjmnrsh/searchlights), a vanilla JavaScript plugin that turns your pointer into an array of searchlights.
 
-- [using DOM `<canvas>` elements for configuration](https://bnjmnrsh-projs.github.io/searchlights/)
-- [using a JavaScript object for configuration](https://bnjmnrsh-projs.github.io/searchlights/javascript.html)
+Adjust the searchlights with the controls, then copy the code for either way of setting them up: a JavaScript object, or `<canvas>` elements with `data` attributes.
 
 The plugin's code, documentation and issues are in the [main repository](https://github.com/bnjmnrsh/searchlights).
 
@@ -13,10 +12,11 @@ There is nothing to build. Open `index.html` in a browser.
 
 ## Updating the plugin
 
-`js/searchlights.min.js` is a copy of the plugin, built from commit [`b78eb9f`](https://github.com/bnjmnrsh/searchlights/commit/b78eb9fbc1207d27aada797a1fd9e3d31cc30a28). To update it, run `npm ci && npm run build` in the main repository, then copy `dist/searchlights.min.js` and `dist/searchlights.min.js.map` into `js/`.
+`js/searchlights.min.js` is a copy of the plugin, built from commit [`6659af7`](https://github.com/bnjmnrsh/searchlights/commit/6659af77915a4691da3b2ef7b6546bbb96f31a6c). To update it, run `npm ci && npm run build` in the main repository, then copy `dist/searchlights.min.js` and `dist/searchlights.min.js.map` into `js/`, and change the version number in the footer of `index.html`.
 
 ## Credits
 
-- Text from _Twenty Thousand Leagues Under the Seas_ by Jules Verne
-- [Photo](https://images.unsplash.com/photo-1541028114007-e33143a0a955) from [Unsplash](https://unsplash.com/license)
-- [Fraunces](https://github.com/undercasetype/Fraunces) typeface, under the [SIL Open Font License](assets/OFL.txt)
+- Text from [_Twenty Thousand Leagues under the Sea_](https://www.gutenberg.org/files/164/164-h/164-h.htm#chap06) by Jules Verne, from Project Gutenberg
+- [Photo of the sea](https://unsplash.com/photos/a-wave-in-the-ocean-v7joSaO5R1I) by [Tobias Rademacher](https://unsplash.com/@tobbes_rd), under the [Unsplash License](https://unsplash.com/license)
+- [Fraunces](https://github.com/undercasetype/Fraunces) typeface, under the [SIL Open Font License](assets/OFL-Fraunces.txt)
+- [Instrument Sans](https://github.com/Instrument/instrument-sans) typeface, under the [SIL Open Font License](assets/OFL-Instrument-Sans.txt)

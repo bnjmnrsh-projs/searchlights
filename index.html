@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>searchlights.js demo using DOM config</title>
+        <title>searchlights.js</title>
         <meta
             name="description"
             content="A demo of searchlights.js, a vanilla JavaScript plugin that turns your pointer into an array of searchlights."
@@ -12,96 +12,307 @@
         <link rel="stylesheet" href="css/styles.css" />
     </head>
     <body>
-        <!-- All of the configuration is picked up from these elements -->
-        <canvas
-            class="searchlight"
-            data-color="red"
-            data-blend="normal"
-            data-dia="20"
-            data-blur="3"
-            data-timing="900"
-            hidden
-        ></canvas>
-        <canvas
-            class="searchlight"
-            data-color="rgb(0,0,255)"
-            data-blend="exclusion"
-            data-dia="70"
-            data-blur="3"
-            data-easing="ease-out"
-            data-timing="500"
-            data-opacity="1"
-            hidden
-        ></canvas>
-        <canvas
-            class="searchlight"
-            data-color="green"
-            data-blend="exclusion"
-            data-dia="70"
-            data-blur="3"
-            data-easing="ease-out"
-            data-timing="90"
-            data-opacity="1"
-            hidden
-        ></canvas>
-
-        <main class="content">
-            <h1>searchlights.js demo using DOM config</h1>
-            <h2>
-                <span>Chapter VI <br />At Full Steam</span>
-            </h2>
-            <p>
-                <span
-                    >At this cry the whole ship's crew hurried towards the
-                    harpooner—commander, officers, masters, sailors, cabin boys;
-                    even the engineers left their engines, and the stokers their
-                    furnaces.</span
-                >
-            </p>
-            <p>
-                <span
-                    >The order to stop her had been given, and the frigate now
-                    simply went on by her own momentum. The darkness was then
-                    profound, and, however good the Canadian's eyes were, I
-                    asked myself how he had managed to see, and what he had been
-                    able to see. My heart beat as if it would break. But Ned
-                    Land was not mistaken, and we all perceived the object he
-                    pointed to. At two cables' length from the Abraham Lincoln,
-                    on the starboard quarter, the sea seemed to be illuminated
-                    all over. It was not a mere phosphoric phenomenon. The
-                    monster emerged some fathoms from the water, and then threw
-                    out that very intense but mysterious light mentioned in the
-                    report of several captains. This magnificent irradiation
-                    must have been produced by an agent of great SHINING power.
-                    The luminous part traced on the sea an immense oval, much
-                    elongated, the centre of which condensed a burning heat,
-                    whose overpowering brilliancy died out by successive
-                    gradations.</span
-                >
-            </p>
-            <div class="sl-explainer">
-                <p>
-                    Move your pointer to light up the page. These searchlights
-                    are set up with <code>data</code> attributes on
-                    <code>&lt;canvas&gt;</code> elements.
-                </p>
-                <p>
-                    <a href="javascript.html">Demo using JavaScript config</a>
-                </p>
+        <main class="stage" id="stage" tabindex="0">
+            <!-- The searchlights live in here, and follow the pointer anywhere inside it -->
+            <div class="page" id="page">
+                <article class="content">
+                    <h1>
+                        <a href="https://github.com/bnjmnrsh/searchlights"
+                            >searchlights.js</a
+                        >
+                    </h1>
+                    <p class="motion" id="motion" hidden>
+                        <span id="motion-note"></span>
+                        <button
+                            type="button"
+                            class="button"
+                            id="motion-toggle"
+                        ></button>
+                    </p>
+                    <h2>
+                        <span>Chapter VI <br />At Full Steam</span>
+                    </h2>
+                    <p>
+                        <span
+                            >At this cry the whole ship's crew hurried towards
+                            the harpooner—commander, officers, masters, sailors,
+                            cabin boys; even the engineers left their engines,
+                            and the stokers their furnaces.</span
+                        >
+                    </p>
+                    <p>
+                        <span
+                            >The order to stop her had been given, and the
+                            frigate now simply went on by her own momentum. The
+                            darkness was then profound, and, however good the
+                            Canadian's eyes were, I asked myself how he had
+                            managed to see, and what he had been able to see. My
+                            heart beat as if it would break. But Ned Land was
+                            not mistaken, and we all perceived the object he
+                            pointed to. At two cables' length from the Abraham
+                            Lincoln, on the starboard quarter, the sea seemed to
+                            be illuminated all over. It was not a mere
+                            phosphoric phenomenon. The monster emerged some
+                            fathoms from the water, and then threw out that very
+                            intense but inexplicable light mentioned in the
+                            report of several captains. This magnificent
+                            irradiation must have been produced by an agent of
+                            great SHINING power. The luminous part traced on the
+                            sea an immense oval, much elongated, the centre of
+                            which condensed a burning heat, whose overpowering
+                            brilliancy died out by successive gradations.</span
+                        >
+                    </p>
+                    <p class="source">
+                        <span
+                            >From
+                            <cite
+                                ><a
+                                    href="https://www.gutenberg.org/files/164/164-h/164-h.htm#chap06"
+                                    >Twenty Thousand Leagues under the Sea</a
+                                ></cite
+                            >
+                            by Jules Verne</span
+                        >
+                    </p>
+                </article>
             </div>
         </main>
 
-        <aside class="sl-callout">
+        <aside class="drawer" id="drawer" aria-label="Searchlight controls">
+            <button
+                type="button"
+                class="drawer-tab"
+                id="tab"
+                aria-expanded="false"
+                aria-controls="panel"
+            >
+                <span class="sr-only">Searchlight controls</span>
+                <svg class="icon-open" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M3 6h7m5 0h2M3 14h2m5 0h7" />
+                    <circle cx="12.5" cy="6" r="2.25" />
+                    <circle cx="7.5" cy="14" r="2.25" />
+                </svg>
+                <svg class="icon-close" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m7.5 4.5 5.5 5.5-5.5 5.5" />
+                </svg>
+            </button>
+
+            <div class="panel" id="panel">
+                <form id="controls">
+                    <p class="field field-preset">
+                        <label for="preset">Start from</label>
+                        <select id="preset"></select>
+                    </p>
+
+                    <div class="group">
+                        <fieldset class="lights">
+                            <legend>
+                                Searchlights <output id="count"></output>
+                            </legend>
+                            <div class="swatches" id="lights"></div>
+                        </fieldset>
+                        <div class="buttons">
+                            <button type="button" class="button" id="add">
+                                Add
+                            </button>
+                            <button type="button" class="button" id="remove">
+                                Remove
+                            </button>
+                        </div>
+
+                        <hr />
+
+                        <fieldset class="settings">
+                            <legend>
+                                <span class="dot"></span
+                                ><span id="current"></span>
+                            </legend>
+                            <p class="field">
+                                <label for="color">Color</label>
+                                <input type="color" id="color" />
+                                <output for="color"></output>
+                            </p>
+                            <p class="field">
+                                <label for="shape">Shape</label>
+                                <select id="shape"></select>
+                            </p>
+                            <div class="custom" id="custom" hidden>
+                                <label for="draft"
+                                    >SVG path data, or a whole SVG</label
+                                >
+                                <textarea
+                                    id="draft"
+                                    rows="3"
+                                    spellcheck="false"
+                                    aria-describedby="draft-note"
+                                ></textarea>
+                                <p id="draft-note" role="status"></p>
+                            </div>
+                            <p class="field">
+                                <label for="dia">Diameter</label>
+                                <input
+                                    type="range"
+                                    id="dia"
+                                    min="10"
+                                    max="400"
+                                    step="5"
+                                />
+                                <output for="dia"></output>
+                            </p>
+                            <p class="field">
+                                <label for="blur">Blur</label>
+                                <input
+                                    type="range"
+                                    id="blur"
+                                    min="0"
+                                    max="30"
+                                />
+                                <output for="blur"></output>
+                            </p>
+                            <p class="field">
+                                <label for="opacity">Opacity</label>
+                                <input
+                                    type="range"
+                                    id="opacity"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                />
+                                <output for="opacity"></output>
+                            </p>
+                            <p class="field">
+                                <label for="blend">Blend</label>
+                                <select id="blend"></select>
+                            </p>
+                            <p class="field">
+                                <label for="timing">Timing</label>
+                                <input
+                                    type="range"
+                                    id="timing"
+                                    min="0"
+                                    max="2000"
+                                    step="5"
+                                />
+                                <output for="timing"></output>
+                            </p>
+                            <p class="field">
+                                <label for="easing">Easing</label>
+                                <select id="easing"></select>
+                            </p>
+                            <p class="field">
+                                <label for="zindex">Z-index</label>
+                                <input
+                                    type="range"
+                                    id="zindex"
+                                    min="0"
+                                    max="5"
+                                />
+                                <output for="zindex"></output>
+                            </p>
+                        </fieldset>
+                    </div>
+
+                    <fieldset class="group" id="leaving">
+                        <legend>When the pointer leaves</legend>
+                        <p class="field">
+                            <label for="leave">Lights</label>
+                            <select id="leave">
+                                <option value="center">
+                                    return to the center
+                                </option>
+                                <option value="position">
+                                    return to a position
+                                </option>
+                                <option value="fade">fade out</option>
+                                <option value="stay">
+                                    stay where they are
+                                </option>
+                            </select>
+                        </p>
+                        <p class="field" data-for="position">
+                            <label for="across">From left</label>
+                            <input type="range" id="across" min="0" max="100" />
+                            <output for="across"></output>
+                        </p>
+                        <p class="field" data-for="position">
+                            <label for="down">From top</label>
+                            <input type="range" id="down" min="0" max="100" />
+                            <output for="down"></output>
+                        </p>
+                        <p class="field" data-for="center position">
+                            <label for="drift">Drift</label>
+                            <input
+                                type="range"
+                                id="drift"
+                                min="0"
+                                max="10000"
+                                step="100"
+                            />
+                            <output for="drift"></output>
+                        </p>
+                    </fieldset>
+                </form>
+
+                <section class="code" aria-label="Code">
+                    <div class="code-bar">
+                        <fieldset class="segments">
+                            <legend class="sr-only">Set up with</legend>
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="method"
+                                    value="js"
+                                    checked
+                                /><span>JavaScript</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="method"
+                                    value="html"
+                                /><span>Canvas</span></label
+                            >
+                        </fieldset>
+                        <button type="button" class="button" id="copy">
+                            Copy
+                        </button>
+                    </div>
+                    <pre tabindex="0"><code id="code"></code></pre>
+                </section>
+            </div>
+        </aside>
+
+        <footer class="page-footer">
             <p>
-                <strong>searchlights.js</strong> is a vanilla JavaScript plugin
-                by <a href="https://github.com/bnjmnrsh">bnjmnrsh</a>.
-            </p>
-            <p>
-                <a href="https://github.com/bnjmnrsh/searchlights"
-                    >Get the code on GitHub</a
+                <span class="credits"
+                    >Typography:
+                    <a href="https://github.com/undercasetype/Fraunces"
+                        >Fraunces</a
+                    >,
+                    <a href="https://github.com/Instrument/instrument-sans"
+                        >Instrument Sans</a
+                    ></span
+                >
+                <span class="credits"
+                    >Photo:
+                    <a
+                        href="https://unsplash.com/photos/a-wave-in-the-ocean-v7joSaO5R1I"
+                        >Tobias Rademacher</a
+                    ></span
                 >
             </p>
-        </aside>
+            <p>
+                <span
+                    >A code kata by
+                    <a href="https://github.com/bnjmnrsh">BnjmnRsh</a></span
+                >
+                <span class="version">SearchLights v0.1.0</span>
+                <a href="https://github.com/bnjmnrsh/searchlights"
+                    >Get it on GitHub</a
+                >
+            </p>
+        </footer>
 
         <div id="background" aria-hidden="true">
             <div id="svg-mesh">
@@ -144,8 +355,6 @@
         </div>
 
         <script src="js/searchlights.min.js"></script>
-        <script>
-            searchLights()._init()
-        </script>
+        <script src="js/editor.js"></script>
     </body>
 </html>
