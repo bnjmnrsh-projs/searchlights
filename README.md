@@ -12,7 +12,7 @@ There is nothing to build. Open `index.html` in a browser.
 
 ## Updating the plugin
 
-`js/searchlights.min.js` is a copy of the plugin, built from commit [`ac6e3e6`](https://github.com/bnjmnrsh/searchlights/commit/ac6e3e654563c2d5812d730b9d075dbdf140ca02). To update it, run `npm ci && npm run build` in the main repository, then copy `dist/searchlights.min.js` and `dist/searchlights.min.js.map` into `js/`, and change the version number in the footer of `index.html`.
+`js/searchlights.min.js` is a copy of the plugin, built from commit [`5f8e208`](https://github.com/bnjmnrsh/searchlights/commit/5f8e2087ad6986ffc289f21362fc83c478cdc1e9). To update it, run `npm ci && npm run build` in the main repository, then copy `dist/searchlights.min.js` and `dist/searchlights.min.js.map` into `js/`, and change the version number in the footer of `index.html`.
 
 ## Credits
 
