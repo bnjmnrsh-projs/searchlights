@@ -36,7 +36,16 @@ const BLENDS = [
     'luminosity',
 ]
 const EASINGS = ['ease-out', 'ease', 'ease-in', 'ease-in-out', 'linear']
-const FIELDS = ['color', 'dia', 'blur', 'opacity', 'blend', 'timing', 'easing']
+const FIELDS = [
+    'color',
+    'dia',
+    'blur',
+    'opacity',
+    'blend',
+    'timing',
+    'easing',
+    'zindex',
+]
 const UNITS = { dia: 'px', blur: 'px', timing: 'ms' }
 const MAX_LIGHTS = 8
 
@@ -49,7 +58,9 @@ let instance
 let side = 0
 
 function light(color, dia, blur, opacity, blend, timing, easing) {
-    return { color, dia, blur, opacity, blend, timing, easing }
+    // At 0 the lights are behind the text, and at 1 or more they are in front
+    const zindex = 0
+    return { color, dia, blur, opacity, blend, timing, easing, zindex }
 }
 
 // * Running the plugin

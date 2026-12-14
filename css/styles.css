@@ -61,11 +61,11 @@ a:focus-visible {
         inset 0 0 0 20px rgba(240, 255, 255, 0.5);
 }
 
-/* Fixed bar along the bottom of the page */
+/* Fixed bar along the bottom of the page, above the searchlights */
 .page-footer {
     position: fixed;
     inset: auto 0 0;
-    z-index: 2;
+    z-index: 11;
     box-sizing: border-box;
     display: flex;
     justify-content: space-between;
@@ -85,7 +85,7 @@ a:focus-visible {
 .editor {
     position: fixed;
     inset: auto 0 var(--footer-height);
-    z-index: 1;
+    z-index: 10;
     box-sizing: border-box;
     max-height: 55vh;
     overflow-y: auto;
@@ -222,7 +222,7 @@ a:focus-visible {
     /* Use whatever height the controls leave for the code */
     .code pre {
         box-sizing: border-box;
-        height: calc(100vh - var(--footer-height) - 29rem);
+        height: calc(100vh - var(--footer-height) - 31rem);
         min-height: 12rem;
         max-height: none;
     }
