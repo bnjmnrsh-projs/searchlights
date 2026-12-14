@@ -5,9 +5,29 @@
     src: url('../assets/fraunces-300-latin.woff2') format('woff2');
 }
 
+@font-face {
+    font-family: 'Instrument Sans';
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('../assets/instrument-sans-latin.woff2') format('woff2');
+}
+
 :root {
-    --footer-height: 2rem;
-    --editor-width: 23rem;
+    --footer-height: 2.25rem;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+
+    /* The controls take their colors from the sea, and leave the light to the searchlights */
+    --ink: #0e1819;
+    --raised: #152325;
+    --well: #091011;
+    --control: #1e3033;
+    --control-hover: #294044;
+    --line: rgba(206, 228, 226, 0.14);
+    --line-strong: rgba(206, 228, 226, 0.32);
+    --text: #e4eeed;
+    --muted: #9db3b1;
+    --accent: #8ccabf;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239db3b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
 }
 
 html {
@@ -21,7 +41,7 @@ body {
     box-sizing: border-box;
     min-height: 100vh;
     margin: 0;
-    /* Room for the footer and the closed editor */
+    /* Room for the footer and the drawer's tab */
     padding-bottom: calc(var(--footer-height) + 3rem);
     font-family: 'Fraunces', serif;
     font-size: 1em;
@@ -61,170 +81,484 @@ a:focus-visible {
         inset 0 0 0 20px rgba(240, 255, 255, 0.5);
 }
 
-/* Fixed bar along the bottom of the page, above the searchlights */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* * Footer */
 .page-footer {
     position: fixed;
     inset: auto 0 0;
+    /* Above the searchlights, whatever z-index they are given */
     z-index: 11;
     box-sizing: border-box;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1em;
+    gap: 1rem;
     height: var(--footer-height);
     padding: 0 1rem;
-    background-color: rgb(232, 240, 239);
-    font-size: 0.85em;
+    background-color: var(--ink);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 0.8125rem/1 var(--sans);
+    white-space: nowrap;
 }
 
 .page-footer p {
+    display: flex;
+    gap: 1.25rem;
     margin: 0;
 }
 
-/* The editor sits above the footer on small screens, and at the side on large ones */
-.editor {
+.page-footer a {
+    color: var(--text);
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.25em;
+}
+
+.page-footer a:hover {
+    text-decoration-color: currentcolor;
+}
+
+/* * Drawer: at the side on large screens, and above the footer on small ones */
+.drawer {
     position: fixed;
     inset: auto 0 var(--footer-height);
     z-index: 10;
-    box-sizing: border-box;
-    max-height: 55vh;
-    overflow-y: auto;
-    padding: 0 1rem;
-    background-color: rgb(232, 240, 239);
-    border-top: 1px solid rgba(0, 0, 0, 0.3);
+    color: var(--text);
+    font: 0.875rem/1.3 var(--sans);
+    transform: translateY(100%);
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.editor summary {
-    padding: 0.6em 0;
-    font-size: 1.15em;
+.drawer.is-open {
+    transform: none;
+}
+
+.panel {
+    box-sizing: border-box;
+    max-height: 55vh;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: var(--ink);
+    border-top: 1px solid var(--line);
+    /* Out of reach of the keyboard once the drawer has closed */
+    visibility: hidden;
+    transition: visibility 0s 300ms;
+}
+
+.is-open .panel {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.drawer-tab {
+    position: absolute;
+    right: 1rem;
+    bottom: 100%;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 2.25rem;
+    padding: 0;
+    background-color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    color: var(--muted);
     cursor: pointer;
 }
 
-.editor :is(input, select, button, summary, pre):focus-visible {
-    outline: 2px solid;
+.drawer-tab:hover {
+    color: var(--text);
+}
+
+.drawer-tab svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-close {
+    rotate: 90deg;
+}
+
+.is-open .icon-open,
+.drawer:not(.is-open) .icon-close {
+    display: none;
+}
+
+.drawer :focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
-.editor :is(button, select) {
-    padding: 0.3em 0.6em;
-    font: inherit;
+.drawer fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
-.editor input {
-    accent-color: teal;
+/* * Controls */
+.group {
+    padding: 0.875rem;
+    background-color: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.group legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 0.625rem;
+    padding: 0;
+    font-weight: 600;
+}
+
+.group hr {
+    margin: 0.875rem -0.875rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+#count {
+    margin-left: auto;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    padding: 2px;
+}
+
+/* Each radio button is a swatch of its searchlight's color */
+.swatches input {
+    appearance: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin: 0;
+    background-color: var(--swatch);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+}
+
+.swatches input:checked {
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+        0 0 0 2px var(--raised),
+        0 0 0 4px var(--text);
+}
+
+/* Ties the settings to the searchlight they belong to */
+.dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--swatch);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.button {
+    min-height: 2rem;
+    padding: 0 0.875rem;
+    background-color: var(--control);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button:hover:enabled {
+    border-color: var(--line-strong);
+    background-color: var(--control-hover);
+}
+
+.button:disabled {
+    opacity: 0.4;
+    cursor: default;
 }
 
 .field {
     display: grid;
-    grid-template-columns: 5em 1fr 4.5em;
+    grid-template-columns: 4.5rem 1fr 3.75rem;
     align-items: center;
-    gap: 0.5em;
-    margin: 0.4em 0;
-}
-
-.field select {
-    grid-column: 2 / -1;
-}
-
-.field input {
-    width: 100%;
+    gap: 0.75rem;
+    min-height: 2rem;
     margin: 0;
+}
+
+.field label {
+    color: var(--muted);
 }
 
 .field output {
     text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
-.lights {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5em;
-    margin: 0.8em 0;
-    padding: 0.5em;
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 5px;
+.field-preset {
+    margin-bottom: 0.875rem;
 }
 
-#lights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3em;
-    margin-right: auto;
-}
-
-/* Each radio button is a swatch of its searchlight's color */
-#lights input {
+.field select {
+    grid-column: 2 / -1;
     appearance: none;
-    width: 1.75em;
-    height: 1.75em;
-    margin: 0;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background-color: var(--swatch);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+    width: 100%;
+    height: 1.75rem;
+    padding: 0 1.75rem 0 0.625rem;
+    background: var(--control) var(--chevron) no-repeat right 0.5rem center /
+        0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
     cursor: pointer;
 }
 
-#lights input:checked {
-    box-shadow: 0 0 0 3px #000;
+.field-preset select {
+    height: 2rem;
+}
+
+.field select:hover {
+    border-color: var(--line-strong);
+}
+
+.field option {
+    background-color: var(--ink);
+    color: var(--text);
+}
+
+.field input[type='color'] {
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.field input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.field input::-webkit-color-swatch {
+    border: 0;
+    border-radius: 0;
+}
+
+.field input::-moz-color-swatch {
+    border: 0;
+    border-radius: 0;
+}
+
+.field input[type='range'] {
+    appearance: none;
+    width: 100%;
+    height: 1.25rem;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* --fill is how far along the slider is: see js/editor.js */
+.field input::-webkit-slider-runnable-track {
+    height: 3px;
+    background: linear-gradient(
+        to right,
+        var(--accent) var(--fill),
+        var(--line-strong) var(--fill)
+    );
+    border-radius: 3px;
+}
+
+.field input::-moz-range-track {
+    height: 3px;
+    background: linear-gradient(
+        to right,
+        var(--accent) var(--fill),
+        var(--line-strong) var(--fill)
+    );
+    border-radius: 3px;
+}
+
+.field input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5.5px;
+    background-color: var(--text);
+    border: 0;
+    border-radius: 50%;
+}
+
+.field input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background-color: var(--text);
+    border: 0;
+    border-radius: 50%;
+}
+
+/* * Code */
+.code {
+    margin-top: 1.5rem;
 }
 
 .code-bar {
     display: flex;
-    align-items: center;
-    gap: 1em;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
 }
 
-.code-bar button {
-    margin-left: auto;
+.segments {
+    display: flex;
+}
+
+.drawer .segments {
+    padding: 2px;
+    background-color: var(--control);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.segments input {
+    position: absolute;
+    opacity: 0;
+}
+
+.segments span {
+    display: block;
+    padding: 0 0.75rem;
+    border-radius: 4px;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.625rem;
+    cursor: pointer;
+}
+
+.segments :checked + span {
+    background-color: var(--text);
+    color: var(--ink);
+}
+
+.segments :focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .code pre {
-    max-height: 16em;
-    margin: 0.5em 0 1em;
-    padding: 0.8em;
+    max-height: 18rem;
+    margin: 0;
+    padding: 0.875rem;
     overflow: auto;
-    background-color: #14201f;
-    color: #e8f0ef;
-    border-radius: 5px;
-    font-size: 0.8rem;
-    line-height: 1.5;
+    background-color: var(--well);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font:
+        0.75rem/1.6 ui-monospace,
+        'SF Mono',
+        Menlo,
+        Consolas,
+        monospace;
+    tab-size: 4;
+}
+
+.code code {
+    font: inherit;
 }
 
 @media (max-width: 61.99em) {
-    .colophon {
+    .credits {
+        display: none;
+    }
+
+    .page-footer p:empty,
+    .page-footer p:has(.credits) {
         display: none;
     }
 
     .page-footer {
-        font-size: 0.75em;
-        white-space: nowrap;
+        justify-content: center;
     }
 }
 
 @media (min-width: 62em) {
-    .content {
-        max-width: min(36em, 100vw - var(--editor-width) - 8em);
+    .drawer {
+        inset: 0 0 var(--footer-height) auto;
+        width: 22rem;
+        transform: translateX(100%);
     }
 
-    .editor {
-        inset: 0 0 auto auto;
-        width: var(--editor-width);
-        max-height: calc(100vh - var(--footer-height));
+    .panel {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        max-height: none;
+        padding: 1.25rem;
         border-top: 0;
+        border-left: 1px solid var(--line);
     }
 
-    .editor[open] {
-        height: calc(100vh - var(--footer-height));
+    .drawer-tab {
+        inset: calc(50% - 2rem) 100% auto auto;
+        width: 2.25rem;
+        height: 4rem;
+        border: 1px solid var(--line);
+        border-right: 0;
+        border-radius: 10px 0 0 10px;
+    }
+
+    .icon-close {
+        rotate: none;
     }
 
     /* Use whatever height the controls leave for the code */
+    .code {
+        display: flex;
+        flex: 1 0 16rem;
+        flex-direction: column;
+        min-height: 0;
+    }
+
     .code pre {
-        box-sizing: border-box;
-        height: calc(100vh - var(--footer-height) - 31rem);
-        min-height: 12rem;
+        flex: 1 1 0;
         max-height: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer,
+    .panel {
+        transition: none;
     }
 }
 

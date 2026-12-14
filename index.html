@@ -48,102 +48,176 @@
             </p>
         </main>
 
-        <details class="editor" id="editor">
-            <summary>Adjust the searchlights</summary>
-            <form id="controls">
-                <p class="field">
-                    <label for="preset">Start from</label>
-                    <select id="preset"></select>
-                </p>
+        <aside class="drawer" id="drawer" aria-label="Searchlight controls">
+            <button
+                type="button"
+                class="drawer-tab"
+                id="tab"
+                aria-expanded="false"
+                aria-controls="panel"
+            >
+                <span class="sr-only">Searchlight controls</span>
+                <svg class="icon-open" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M3 6h7m5 0h2M3 14h2m5 0h7" />
+                    <circle cx="12.5" cy="6" r="2.25" />
+                    <circle cx="7.5" cy="14" r="2.25" />
+                </svg>
+                <svg class="icon-close" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m7.5 4.5 5.5 5.5-5.5 5.5" />
+                </svg>
+            </button>
 
-                <fieldset class="lights">
-                    <legend>Searchlight</legend>
-                    <div id="lights"></div>
-                    <button type="button" id="add">Add</button>
-                    <button type="button" id="remove">Remove</button>
-                </fieldset>
+            <div class="panel" id="panel">
+                <form id="controls">
+                    <p class="field field-preset">
+                        <label for="preset">Start from</label>
+                        <select id="preset"></select>
+                    </p>
 
-                <p class="field">
-                    <label for="color">Color</label>
-                    <input type="color" id="color" />
-                    <output for="color"></output>
-                </p>
-                <p class="field">
-                    <label for="dia">Diameter</label>
-                    <input type="range" id="dia" min="10" max="400" step="5" />
-                    <output for="dia"></output>
-                </p>
-                <p class="field">
-                    <label for="blur">Blur</label>
-                    <input type="range" id="blur" min="0" max="30" />
-                    <output for="blur"></output>
-                </p>
-                <p class="field">
-                    <label for="opacity">Opacity</label>
-                    <input
-                        type="range"
-                        id="opacity"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                    />
-                    <output for="opacity"></output>
-                </p>
-                <p class="field">
-                    <label for="blend">Blend</label>
-                    <select id="blend"></select>
-                </p>
-                <p class="field">
-                    <label for="timing">Timing</label>
-                    <input
-                        type="range"
-                        id="timing"
-                        min="0"
-                        max="2000"
-                        step="10"
-                    />
-                    <output for="timing"></output>
-                </p>
-                <p class="field">
-                    <label for="easing">Easing</label>
-                    <select id="easing"></select>
-                </p>
-                <p class="field">
-                    <label for="zindex">Z-index</label>
-                    <input type="range" id="zindex" min="0" max="5" />
-                    <output for="zindex"></output>
-                </p>
-            </form>
+                    <div class="group">
+                        <fieldset class="lights">
+                            <legend>
+                                Searchlights <output id="count"></output>
+                            </legend>
+                            <div class="swatches" id="lights"></div>
+                        </fieldset>
+                        <div class="buttons">
+                            <button type="button" class="button" id="add">
+                                Add
+                            </button>
+                            <button type="button" class="button" id="remove">
+                                Remove
+                            </button>
+                        </div>
 
-            <section class="code" aria-label="Code">
-                <div class="code-bar">
-                    <label>
-                        <input type="radio" name="method" value="js" checked />
-                        JavaScript
-                    </label>
-                    <label>
-                        <input type="radio" name="method" value="html" />
-                        Canvas
-                    </label>
-                    <button type="button" id="copy">Copy</button>
-                </div>
-                <pre tabindex="0"><code id="code"></code></pre>
-            </section>
-        </details>
+                        <hr />
+
+                        <fieldset class="settings">
+                            <legend>
+                                <span class="dot"></span
+                                ><span id="current"></span>
+                            </legend>
+                            <p class="field">
+                                <label for="color">Color</label>
+                                <input type="color" id="color" />
+                                <output for="color"></output>
+                            </p>
+                            <p class="field">
+                                <label for="dia">Diameter</label>
+                                <input
+                                    type="range"
+                                    id="dia"
+                                    min="10"
+                                    max="400"
+                                    step="5"
+                                />
+                                <output for="dia"></output>
+                            </p>
+                            <p class="field">
+                                <label for="blur">Blur</label>
+                                <input
+                                    type="range"
+                                    id="blur"
+                                    min="0"
+                                    max="30"
+                                />
+                                <output for="blur"></output>
+                            </p>
+                            <p class="field">
+                                <label for="opacity">Opacity</label>
+                                <input
+                                    type="range"
+                                    id="opacity"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                />
+                                <output for="opacity"></output>
+                            </p>
+                            <p class="field">
+                                <label for="blend">Blend</label>
+                                <select id="blend"></select>
+                            </p>
+                            <p class="field">
+                                <label for="timing">Timing</label>
+                                <input
+                                    type="range"
+                                    id="timing"
+                                    min="0"
+                                    max="2000"
+                                    step="5"
+                                />
+                                <output for="timing"></output>
+                            </p>
+                            <p class="field">
+                                <label for="easing">Easing</label>
+                                <select id="easing"></select>
+                            </p>
+                            <p class="field">
+                                <label for="zindex">Z-index</label>
+                                <input
+                                    type="range"
+                                    id="zindex"
+                                    min="0"
+                                    max="5"
+                                />
+                                <output for="zindex"></output>
+                            </p>
+                        </fieldset>
+                    </div>
+                </form>
+
+                <section class="code" aria-label="Code">
+                    <div class="code-bar">
+                        <fieldset class="segments">
+                            <legend class="sr-only">Set up with</legend>
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="method"
+                                    value="js"
+                                    checked
+                                /><span>JavaScript</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="method"
+                                    value="html"
+                                /><span>Canvas</span></label
+                            >
+                        </fieldset>
+                        <button type="button" class="button" id="copy">
+                            Copy
+                        </button>
+                    </div>
+                    <pre tabindex="0"><code id="code"></code></pre>
+                </section>
+            </div>
+        </aside>
 
         <footer class="page-footer">
             <p>
-                A JavaScript plugin by
-                <a href="https://github.com/bnjmnrsh">Benjamin Rush</a>
-            </p>
-            <p class="colophon">
-                Text: Jules Verne. Typography:
-                <a href="https://github.com/undercasetype/Fraunces">Fraunces</a
-                >. Photo: <a href="https://unsplash.com">Unsplash</a>
+                <span class="credits"
+                    >Typography:
+                    <a href="https://github.com/undercasetype/Fraunces"
+                        >Fraunces</a
+                    >,
+                    <a href="https://github.com/Instrument/instrument-sans"
+                        >Instrument Sans</a
+                    ></span
+                >
+                <span class="credits"
+                    >Photo: <a href="https://unsplash.com">Unsplash</a></span
+                >
             </p>
             <p>
+                <span
+                    >A code kata by
+                    <a href="https://github.com/bnjmnrsh">BnjmnRsh</a></span
+                >
                 <a href="https://github.com/bnjmnrsh/searchlights"
-                    >Get the code on GitHub</a
+                    >Get it on GitHub</a
                 >
             </p>
         </footer>
