@@ -230,15 +230,47 @@
                                 </option>
                             </select>
                         </p>
-                        <p class="field" data-for="position">
-                            <label for="across">From left</label>
-                            <input type="range" id="across" min="0" max="100" />
+                        <p class="field field-position" data-for="position">
+                            <select id="acrossSide" aria-label="Horizontal side">
+                                <option value="left">Left</option>
+                                <option value="right">Right</option>
+                            </select>
+                            <input
+                                type="range"
+                                id="across"
+                                min="0"
+                                aria-label="Horizontal distance"
+                            />
                             <output for="across"></output>
+                            <select id="acrossUnit" aria-label="Horizontal unit">
+                                <option>%</option>
+                                <option>px</option>
+                                <option>em</option>
+                                <option>rem</option>
+                                <option>vw</option>
+                                <option>vh</option>
+                            </select>
                         </p>
-                        <p class="field" data-for="position">
-                            <label for="down">From top</label>
-                            <input type="range" id="down" min="0" max="100" />
+                        <p class="field field-position" data-for="position">
+                            <select id="downSide" aria-label="Vertical side">
+                                <option value="top">Top</option>
+                                <option value="bottom">Bottom</option>
+                            </select>
+                            <input
+                                type="range"
+                                id="down"
+                                min="0"
+                                aria-label="Vertical distance"
+                            />
                             <output for="down"></output>
+                            <select id="downUnit" aria-label="Vertical unit">
+                                <option>%</option>
+                                <option>px</option>
+                                <option>em</option>
+                                <option>rem</option>
+                                <option>vw</option>
+                                <option>vh</option>
+                            </select>
                         </p>
                         <p class="field" data-for="center position">
                             <label for="drift">Drift</label>
@@ -307,7 +339,7 @@
                     >A code kata by
                     <a href="https://github.com/bnjmnrsh">BnjmnRsh</a></span
                 >
-                <span class="version">SearchLights v0.1.0</span>
+                <span class="version">SearchLights v0.1.1</span>
                 <a href="https://github.com/bnjmnrsh/searchlights"
                     >Get it on GitHub</a
                 >

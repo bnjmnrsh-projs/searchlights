@@ -452,6 +452,18 @@ fieldset.group legend + .field {
     color: var(--text);
 }
 
+.field-position {
+    grid-template-columns: 4.75rem 1fr 2.25rem 3.375rem;
+    gap: 0.5rem;
+}
+
+.field-position select {
+    grid-column: auto;
+    padding: 0 1rem 0 0.4375rem;
+    background-position: right 0.25rem center;
+    background-size: 0.75rem;
+}
+
 .field input[type='color'] {
     appearance: none;
     width: 100%;
