@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>searchlights.js demo using DOM config</title>
+        <meta
+            name="description"
+            content="A demo of searchlights.js, a vanilla JavaScript plugin that turns your pointer into an array of searchlights."
+        />
+        <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <!-- All of the configuration is picked up from these elements -->
+        <canvas
+            class="searchlight"
+            data-color="red"
+            data-blend="normal"
+            data-dia="20"
+            data-blur="3"
+            data-timing="900"
+            hidden
+        ></canvas>
+        <canvas
+            class="searchlight"
+            data-color="rgb(0,0,255)"
+            data-blend="exclusion"
+            data-dia="70"
+            data-blur="3"
+            data-easing="ease-out"
+            data-timing="500"
+            data-opacity="1"
+            hidden
+        ></canvas>
+        <canvas
+            class="searchlight"
+            data-color="green"
+            data-blend="exclusion"
+            data-dia="70"
+            data-blur="3"
+            data-easing="ease-out"
+            data-timing="90"
+            data-opacity="1"
+            hidden
+        ></canvas>
+
+        <main class="content">
+            <h1>searchlights.js demo using DOM config</h1>
+            <h2>
+                <span>Chapter VI <br />At Full Steam</span>
+            </h2>
+            <p>
+                <span
+                    >At this cry the whole ship's crew hurried towards the
+                    harpooner—commander, officers, masters, sailors, cabin boys;
+                    even the engineers left their engines, and the stokers their
+                    furnaces.</span
+                >
+            </p>
+            <p>
+                <span
+                    >The order to stop her had been given, and the frigate now
+                    simply went on by her own momentum. The darkness was then
+                    profound, and, however good the Canadian's eyes were, I
+                    asked myself how he had managed to see, and what he had been
+                    able to see. My heart beat as if it would break. But Ned
+                    Land was not mistaken, and we all perceived the object he
+                    pointed to. At two cables' length from the Abraham Lincoln,
+                    on the starboard quarter, the sea seemed to be illuminated
+                    all over. It was not a mere phosphoric phenomenon. The
+                    monster emerged some fathoms from the water, and then threw
+                    out that very intense but mysterious light mentioned in the
+                    report of several captains. This magnificent irradiation
+                    must have been produced by an agent of great SHINING power.
+                    The luminous part traced on the sea an immense oval, much
+                    elongated, the centre of which condensed a burning heat,
+                    whose overpowering brilliancy died out by successive
+                    gradations.</span
+                >
+            </p>
+            <div class="sl-explainer">
+                <p>
+                    Move your pointer to light up the page. These searchlights
+                    are set up with <code>data</code> attributes on
+                    <code>&lt;canvas&gt;</code> elements.
+                </p>
+                <p>
+                    <a href="javascript.html">Demo using JavaScript config</a>
+                </p>
+            </div>
+        </main>
+
+        <aside class="sl-callout">
+            <p>
+                <strong>searchlights.js</strong> is a vanilla JavaScript plugin
+                by <a href="https://github.com/bnjmnrsh">bnjmnrsh</a>.
+            </p>
+            <p>
+                <a href="https://github.com/bnjmnrsh/searchlights"
+                    >Get the code on GitHub</a
+                >
+            </p>
+        </aside>
+
+        <div id="background" aria-hidden="true">
+            <div id="svg-mesh">
+                <svg width="100%" height="100%">
+                    <!-- Fades each dot from top to bottom -->
+                    <mask maskUnits="userSpaceOnUse" id="fade">
+                        <linearGradient
+                            id="gradient"
+                            x1="0"
+                            y1="0"
+                            x2="0"
+                            y2="100%"
+                        >
+                            <stop offset="0" stop-color="#ffffff"></stop>
+                            <stop offset="1" stop-color="#000000"></stop>
+                        </linearGradient>
+                        <rect
+                            fill="url(#gradient)"
+                            width="100%"
+                            height="100%"
+                        ></rect>
+                    </mask>
+                    <pattern
+                        id="pattern-circles"
+                        x="0"
+                        y="0"
+                        width="3"
+                        height="3"
+                        patternUnits="userSpaceOnUse"
+                    >
+                        <circle mask="url(#fade)" cx="1" cy="1" r="1"></circle>
+                    </pattern>
+                    <rect
+                        width="100%"
+                        height="100%"
+                        fill="url(#pattern-circles)"
+                    ></rect>
+                </svg>
+            </div>
+        </div>
+
+        <script src="js/searchlights.min.js"></script>
+        <script>
+            searchLights()._init()
+        </script>
+    </body>
+</html>

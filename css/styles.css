@@ -1,0 +1,91 @@
+@font-face {
+    font-family: 'Fraunces';
+    font-weight: 300;
+    font-display: swap;
+    src: url('../assets/fraunces-300-latin.woff2') format('woff2');
+}
+
+html {
+    overflow-y: auto;
+}
+
+body {
+    /* Clips the searchlights at the edges, so they don't make the page scroll */
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-size: 1em;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 2px solid;
+    outline-offset: 2px;
+}
+
+.content {
+    position: relative;
+    padding: 1em;
+    margin: 1em;
+    background-color: rgba(189, 206, 204, 0.6);
+    max-width: 40em;
+    border-radius: 5px;
+}
+
+.content h1 {
+    line-height: 1.35em;
+}
+
+.content p {
+    line-height: 1.5em;
+}
+
+.content span {
+    opacity: 0.9;
+    position: relative;
+    box-shadow:
+        0 0 0 2px rgba(240, 255, 255, 0.5),
+        inset 0 0 0 20px rgba(240, 255, 255, 0.5);
+}
+
+.sl-explainer,
+.sl-callout {
+    background-color: rgba(189, 206, 204, 0.6);
+    text-align: center;
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.sl-callout {
+    position: relative;
+    margin: 1em;
+    background-color: rgba(240, 255, 255, 0.85);
+}
+
+/* Beside the text, where there is room */
+@media (min-width: 62em) {
+    .sl-callout {
+        position: absolute;
+        top: 0;
+        right: 0;
+        max-width: 15em;
+    }
+}
+
+#svg-mesh,
+#background {
+    z-index: -1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: teal url('../assets/sea.jpg') no-repeat center center fixed;
+    background-size: cover;
+    mix-blend-mode: multiply;
+}
