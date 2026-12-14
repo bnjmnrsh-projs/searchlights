@@ -89,7 +89,6 @@ const PRESETS = {
                     dia: 220 - i * 35,
                     shape: SHAPES.Fish,
                     timing: 300 + i * 350,
-                    easing: 'ease-in-out',
                 }),
         ),
         leaving: { leave: 'stay' },
