@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>searchlights.js demo using DOM config</title>
+        <title>searchlights.js</title>
         <meta
             name="description"
             content="A demo of searchlights.js, a vanilla JavaScript plugin that turns your pointer into an array of searchlights."
@@ -12,41 +12,8 @@
         <link rel="stylesheet" href="css/styles.css" />
     </head>
     <body>
-        <!-- All of the configuration is picked up from these elements -->
-        <canvas
-            class="searchlight"
-            data-color="red"
-            data-blend="normal"
-            data-dia="20"
-            data-blur="3"
-            data-timing="900"
-            hidden
-        ></canvas>
-        <canvas
-            class="searchlight"
-            data-color="rgb(0,0,255)"
-            data-blend="exclusion"
-            data-dia="70"
-            data-blur="3"
-            data-easing="ease-out"
-            data-timing="500"
-            data-opacity="1"
-            hidden
-        ></canvas>
-        <canvas
-            class="searchlight"
-            data-color="green"
-            data-blend="exclusion"
-            data-dia="70"
-            data-blur="3"
-            data-easing="ease-out"
-            data-timing="90"
-            data-opacity="1"
-            hidden
-        ></canvas>
-
         <main class="content">
-            <h1>searchlights.js demo using DOM config</h1>
+            <h1>searchlights.js</h1>
             <h2>
                 <span>Chapter VI <br />At Full Steam</span>
             </h2>
@@ -79,29 +46,102 @@
                     gradations.</span
                 >
             </p>
-            <div class="sl-explainer">
-                <p>
-                    Move your pointer to light up the page. These searchlights
-                    are set up with <code>data</code> attributes on
-                    <code>&lt;canvas&gt;</code> elements.
-                </p>
-                <p>
-                    <a href="javascript.html">Demo using JavaScript config</a>
-                </p>
-            </div>
         </main>
 
-        <aside class="sl-callout">
+        <details class="editor" id="editor">
+            <summary>Adjust the searchlights</summary>
+            <form id="controls">
+                <p class="field">
+                    <label for="preset">Start from</label>
+                    <select id="preset"></select>
+                </p>
+
+                <fieldset class="lights">
+                    <legend>Searchlight</legend>
+                    <div id="lights"></div>
+                    <button type="button" id="add">Add</button>
+                    <button type="button" id="remove">Remove</button>
+                </fieldset>
+
+                <p class="field">
+                    <label for="color">Color</label>
+                    <input type="color" id="color" />
+                    <output for="color"></output>
+                </p>
+                <p class="field">
+                    <label for="dia">Diameter</label>
+                    <input type="range" id="dia" min="10" max="400" step="5" />
+                    <output for="dia"></output>
+                </p>
+                <p class="field">
+                    <label for="blur">Blur</label>
+                    <input type="range" id="blur" min="0" max="30" />
+                    <output for="blur"></output>
+                </p>
+                <p class="field">
+                    <label for="opacity">Opacity</label>
+                    <input
+                        type="range"
+                        id="opacity"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                    />
+                    <output for="opacity"></output>
+                </p>
+                <p class="field">
+                    <label for="blend">Blend</label>
+                    <select id="blend"></select>
+                </p>
+                <p class="field">
+                    <label for="timing">Timing</label>
+                    <input
+                        type="range"
+                        id="timing"
+                        min="0"
+                        max="2000"
+                        step="10"
+                    />
+                    <output for="timing"></output>
+                </p>
+                <p class="field">
+                    <label for="easing">Easing</label>
+                    <select id="easing"></select>
+                </p>
+            </form>
+
+            <section class="code" aria-label="Code">
+                <div class="code-bar">
+                    <label>
+                        <input type="radio" name="method" value="js" checked />
+                        JavaScript
+                    </label>
+                    <label>
+                        <input type="radio" name="method" value="html" />
+                        Canvas
+                    </label>
+                    <button type="button" id="copy">Copy</button>
+                </div>
+                <pre tabindex="0"><code id="code"></code></pre>
+            </section>
+        </details>
+
+        <footer class="page-footer">
             <p>
-                <strong>searchlights.js</strong> is a vanilla JavaScript plugin
-                by <a href="https://github.com/bnjmnrsh">bnjmnrsh</a>.
+                A JavaScript plugin by
+                <a href="https://github.com/bnjmnrsh">Benjamin Rush</a>
+            </p>
+            <p class="colophon">
+                Text: Jules Verne. Typography:
+                <a href="https://github.com/undercasetype/Fraunces">Fraunces</a
+                >. Photo: <a href="https://unsplash.com">Unsplash</a>
             </p>
             <p>
                 <a href="https://github.com/bnjmnrsh/searchlights"
                     >Get the code on GitHub</a
                 >
             </p>
-        </aside>
+        </footer>
 
         <div id="background" aria-hidden="true">
             <div id="svg-mesh">
@@ -144,8 +184,6 @@
         </div>
 
         <script src="js/searchlights.min.js"></script>
-        <script>
-            searchLights()._init()
-        </script>
+        <script src="js/editor.js"></script>
     </body>
 </html>

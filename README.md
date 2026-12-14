@@ -1,9 +1,8 @@
 # searchlights.js demo
 
-Live demos of [searchlights.js](https://github.com/bnjmnrsh/searchlights), a vanilla JavaScript plugin that turns your pointer into an array of searchlights:
+A [live demo](https://bnjmnrsh-projs.github.io/searchlights/) of [searchlights.js](https://github.com/bnjmnrsh/searchlights), a vanilla JavaScript plugin that turns your pointer into an array of searchlights.
 
-- [using DOM `<canvas>` elements for configuration](https://bnjmnrsh-projs.github.io/searchlights/)
-- [using a JavaScript object for configuration](https://bnjmnrsh-projs.github.io/searchlights/javascript.html)
+Adjust the searchlights with the controls, then copy the code for either way of setting them up: a JavaScript object, or `<canvas>` elements with `data` attributes.
 
 The plugin's code, documentation and issues are in the [main repository](https://github.com/bnjmnrsh/searchlights).
 
@@ -13,7 +12,7 @@ There is nothing to build. Open `index.html` in a browser.
 
 ## Updating the plugin
 
-`js/searchlights.min.js` is a copy of the plugin, built from commit [`b78eb9f`](https://github.com/bnjmnrsh/searchlights/commit/b78eb9fbc1207d27aada797a1fd9e3d31cc30a28). To update it, run `npm ci && npm run build` in the main repository, then copy `dist/searchlights.min.js` and `dist/searchlights.min.js.map` into `js/`.
+`js/searchlights.min.js` is a copy of the plugin, built from commit [`9d90a9e`](https://github.com/bnjmnrsh/searchlights/commit/9d90a9ef5d2812c272b7607fa26a2ffc642a2f97). To update it, run `npm ci && npm run build` in the main repository, then copy `dist/searchlights.min.js` and `dist/searchlights.min.js.map` into `js/`.
 
 ## Credits
 

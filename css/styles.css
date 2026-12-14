@@ -5,6 +5,11 @@
     src: url('../assets/fraunces-300-latin.woff2') format('woff2');
 }
 
+:root {
+    --footer-height: 2rem;
+    --editor-width: 23rem;
+}
+
 html {
     overflow-y: auto;
 }
@@ -13,8 +18,11 @@ body {
     /* Clips the searchlights at the edges, so they don't make the page scroll */
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
     min-height: 100vh;
     margin: 0;
+    /* Room for the footer and the closed editor */
+    padding-bottom: calc(var(--footer-height) + 3rem);
     font-family: 'Fraunces', serif;
     font-size: 1em;
 }
@@ -33,7 +41,7 @@ a:focus-visible {
     padding: 1em;
     margin: 1em;
     background-color: rgba(189, 206, 204, 0.6);
-    max-width: 40em;
+    max-width: 36em;
     border-radius: 5px;
 }
 
@@ -53,27 +61,170 @@ a:focus-visible {
         inset 0 0 0 20px rgba(240, 255, 255, 0.5);
 }
 
-.sl-explainer,
-.sl-callout {
-    background-color: rgba(189, 206, 204, 0.6);
-    text-align: center;
-    border-radius: 10px;
-    padding: 10px 20px;
+/* Fixed bar along the bottom of the page */
+.page-footer {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    height: var(--footer-height);
+    padding: 0 1rem;
+    background-color: rgb(232, 240, 239);
+    font-size: 0.85em;
 }
 
-.sl-callout {
-    position: relative;
-    margin: 1em;
-    background-color: rgba(240, 255, 255, 0.85);
+.page-footer p {
+    margin: 0;
 }
 
-/* Beside the text, where there is room */
+/* The editor sits above the footer on small screens, and at the side on large ones */
+.editor {
+    position: fixed;
+    inset: auto 0 var(--footer-height);
+    z-index: 1;
+    box-sizing: border-box;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 0 1rem;
+    background-color: rgb(232, 240, 239);
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.editor summary {
+    padding: 0.6em 0;
+    font-size: 1.15em;
+    cursor: pointer;
+}
+
+.editor :is(input, select, button, summary, pre):focus-visible {
+    outline: 2px solid;
+    outline-offset: 2px;
+}
+
+.editor :is(button, select) {
+    padding: 0.3em 0.6em;
+    font: inherit;
+}
+
+.editor input {
+    accent-color: teal;
+}
+
+.field {
+    display: grid;
+    grid-template-columns: 5em 1fr 4.5em;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.4em 0;
+}
+
+.field select {
+    grid-column: 2 / -1;
+}
+
+.field input {
+    width: 100%;
+    margin: 0;
+}
+
+.field output {
+    text-align: right;
+}
+
+.lights {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.8em 0;
+    padding: 0.5em;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+#lights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+    margin-right: auto;
+}
+
+/* Each radio button is a swatch of its searchlight's color */
+#lights input {
+    appearance: none;
+    width: 1.75em;
+    height: 1.75em;
+    margin: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background-color: var(--swatch);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+#lights input:checked {
+    box-shadow: 0 0 0 3px #000;
+}
+
+.code-bar {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.code-bar button {
+    margin-left: auto;
+}
+
+.code pre {
+    max-height: 16em;
+    margin: 0.5em 0 1em;
+    padding: 0.8em;
+    overflow: auto;
+    background-color: #14201f;
+    color: #e8f0ef;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 61.99em) {
+    .colophon {
+        display: none;
+    }
+
+    .page-footer {
+        font-size: 0.75em;
+        white-space: nowrap;
+    }
+}
+
 @media (min-width: 62em) {
-    .sl-callout {
-        position: absolute;
-        top: 0;
-        right: 0;
-        max-width: 15em;
+    .content {
+        max-width: min(36em, 100vw - var(--editor-width) - 8em);
+    }
+
+    .editor {
+        inset: 0 0 auto auto;
+        width: var(--editor-width);
+        max-height: calc(100vh - var(--footer-height));
+        border-top: 0;
+    }
+
+    .editor[open] {
+        height: calc(100vh - var(--footer-height));
+    }
+
+    /* Use whatever height the controls leave for the code */
+    .code pre {
+        box-sizing: border-box;
+        height: calc(100vh - var(--footer-height) - 29rem);
+        min-height: 12rem;
+        max-height: none;
     }
 }
 
