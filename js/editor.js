@@ -20,7 +20,16 @@ const GREEN = '#00ff00'
 const BLUE = '#0000ff'
 
 // What the lights do when the pointer leaves, unless a preset says otherwise
-const LEAVING = { leave: 'center', across: 50, down: 50, drift: 2500 }
+const LEAVING = {
+    leave: 'center',
+    across: 50,
+    acrossSide: 'left',
+    acrossUnit: '%',
+    down: 50,
+    downSide: 'top',
+    downUnit: '%',
+    drift: 2500,
+}
 
 // Each has a list of lights, the first one on top, and what they do when the pointer leaves
 const PRESETS = {
@@ -162,8 +171,6 @@ const UNITS = {
     blur: 'px',
     timing: 'ms',
     drift: 'ms',
-    across: '%',
-    down: '%',
 }
 const MAX_LIGHTS = 12
 // How far around the color wheel each added light is from the last, in degrees
@@ -215,9 +222,52 @@ function light(color, options) {
 
 // The plugin's own settings for when the pointer leaves
 function leaveOptions() {
-    const { leave, across, down, drift } = leaving
-    if (leave === 'position') return { leave: `${across}% ${down}%`, drift }
+    const { leave, drift } = leaving
+    if (leave === 'position') return { leave: position(), drift }
     return leave === 'center' ? { leave, drift } : { leave }
+}
+
+// The position as CSS. The sides are only needed if they aren't the usual ones.
+function position() {
+    const { across, acrossSide, acrossUnit, down, downSide, downUnit } = leaving
+    const x = across + acrossUnit
+    const y = down + downUnit
+    return acrossSide === 'left' && downSide === 'top'
+        ? `${x} ${y}`
+        : `${acrossSide} ${x} ${downSide} ${y}`
+}
+
+// How many pixels there are in one of a unit, across or down the stage
+function pixelsPer(unit, axis) {
+    const { width, height } = $('stage').getBoundingClientRect()
+    const fontSize = (el) => parseFloat(getComputedStyle(el).fontSize)
+    return {
+        '%': (axis === 'across' ? width : height) / 100,
+        px: 1,
+        em: fontSize(page),
+        rem: fontSize(document.documentElement),
+        vw: window.innerWidth / 100,
+        vh: window.innerHeight / 100,
+    }[unit]
+}
+
+// Change the unit, keeping the lights where they are
+function changeUnit(axis, unit) {
+    const pixels = leaving[axis] * pixelsPer(leaving[`${axis}Unit`], axis)
+    const places = ['em', 'rem'].includes(unit) ? 1 : 0
+    leaving[axis] = Number((pixels / pixelsPer(unit, axis)).toFixed(places))
+    leaving[`${axis}Unit`] = unit
+}
+
+// The sliders always reach from one side of the stage to the other
+function showPosition() {
+    ;['across', 'down'].forEach((axis) => {
+        const unit = leaving[`${axis}Unit`]
+        const reach = pixelsPer('%', axis) * 100
+        $(axis).max = Math.round(reach / pixelsPer(unit, axis))
+        $(axis).step = ['em', 'rem'].includes(unit) ? 0.1 : 1
+        showField(axis, leaving[axis])
+    })
 }
 
 // The settings for one light, leaving out anything that isn't set
@@ -446,7 +496,7 @@ function showField(name, value) {
     const input = $(name)
     input.value = value
     if (input.type === 'range') {
-        const done = (value - input.min) / (input.max - input.min)
+        const done = (input.value - input.min) / (input.max - input.min)
         input.style.setProperty('--fill', `${done * 100}%`)
     }
     const output = document.querySelector(`output[for="${name}"]`)
@@ -457,6 +507,7 @@ function showValues() {
     const item = lights[current]
     FIELDS.forEach((name) => showField(name, item[name]))
     Object.entries(leaving).forEach(([name, value]) => showField(name, value))
+    showPosition()
     document.querySelectorAll('[data-for]').forEach((el) => {
         el.hidden = !el.dataset.for.split(' ').includes(leaving.leave)
     })
@@ -547,6 +598,8 @@ $('controls').addEventListener('input', (e) => {
     } else if (id === 'draft') {
         item.draft = value
         item.shape = readPath(value)
+    } else if (['acrossUnit', 'downUnit'].includes(id)) {
+        changeUnit(id.replace('Unit', ''), value)
     } else {
         const target = id in leaving ? leaving : item
         target[id] = type === 'range' ? Number(value) : value
@@ -626,9 +679,10 @@ page.addEventListener('pointermove', (e) => {
 
 // The plugin finds its position again when the window changes size,
 // so let it know when the drawer changes the size of the stage
-new ResizeObserver(() => window.dispatchEvent(new Event('resize'))).observe(
-    $('stage'),
-)
+new ResizeObserver(() => {
+    window.dispatchEvent(new Event('resize'))
+    showPosition()
+}).observe($('stage'))
 
 $('motion-toggle').addEventListener('click', () => {
     isOverridden = !isOverridden
