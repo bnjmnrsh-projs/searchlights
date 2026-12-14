@@ -12,40 +12,71 @@
         <link rel="stylesheet" href="css/styles.css" />
     </head>
     <body>
-        <main class="content">
-            <h1>searchlights.js</h1>
-            <h2>
-                <span>Chapter VI <br />At Full Steam</span>
-            </h2>
-            <p>
-                <span
-                    >At this cry the whole ship's crew hurried towards the
-                    harpooner—commander, officers, masters, sailors, cabin boys;
-                    even the engineers left their engines, and the stokers their
-                    furnaces.</span
-                >
-            </p>
-            <p>
-                <span
-                    >The order to stop her had been given, and the frigate now
-                    simply went on by her own momentum. The darkness was then
-                    profound, and, however good the Canadian's eyes were, I
-                    asked myself how he had managed to see, and what he had been
-                    able to see. My heart beat as if it would break. But Ned
-                    Land was not mistaken, and we all perceived the object he
-                    pointed to. At two cables' length from the Abraham Lincoln,
-                    on the starboard quarter, the sea seemed to be illuminated
-                    all over. It was not a mere phosphoric phenomenon. The
-                    monster emerged some fathoms from the water, and then threw
-                    out that very intense but mysterious light mentioned in the
-                    report of several captains. This magnificent irradiation
-                    must have been produced by an agent of great SHINING power.
-                    The luminous part traced on the sea an immense oval, much
-                    elongated, the centre of which condensed a burning heat,
-                    whose overpowering brilliancy died out by successive
-                    gradations.</span
-                >
-            </p>
+        <main class="stage" id="stage" tabindex="0">
+            <!-- The searchlights live in here, and follow the pointer anywhere inside it -->
+            <div class="page" id="page">
+                <article class="content">
+                    <h1>
+                        <a href="https://github.com/bnjmnrsh/searchlights"
+                            >searchlights.js</a
+                        >
+                    </h1>
+                    <p class="motion" id="motion" hidden>
+                        <span id="motion-note"></span>
+                        <button
+                            type="button"
+                            class="button"
+                            id="motion-toggle"
+                        ></button>
+                    </p>
+                    <h2>
+                        <span>Chapter VI <br />At Full Steam</span>
+                    </h2>
+                    <p>
+                        <span
+                            >At this cry the whole ship's crew hurried towards
+                            the harpooner—commander, officers, masters, sailors,
+                            cabin boys; even the engineers left their engines,
+                            and the stokers their furnaces.</span
+                        >
+                    </p>
+                    <p>
+                        <span
+                            >The order to stop her had been given, and the
+                            frigate now simply went on by her own momentum. The
+                            darkness was then profound, and, however good the
+                            Canadian's eyes were, I asked myself how he had
+                            managed to see, and what he had been able to see. My
+                            heart beat as if it would break. But Ned Land was
+                            not mistaken, and we all perceived the object he
+                            pointed to. At two cables' length from the Abraham
+                            Lincoln, on the starboard quarter, the sea seemed to
+                            be illuminated all over. It was not a mere
+                            phosphoric phenomenon. The monster emerged some
+                            fathoms from the water, and then threw out that very
+                            intense but mysterious light mentioned in the report
+                            of several captains. This magnificent irradiation
+                            must have been produced by an agent of great SHINING
+                            power. The luminous part traced on the sea an
+                            immense oval, much elongated, the centre of which
+                            condensed a burning heat, whose overpowering
+                            brilliancy died out by successive gradations.</span
+                        >
+                    </p>
+                    <p class="source">
+                        <span
+                            >From
+                            <cite
+                                ><a
+                                    href="https://www.gutenberg.org/files/164/164-h/164-h.htm#chap06"
+                                    >Twenty Thousand Leagues under the Sea</a
+                                ></cite
+                            >
+                            by Jules Verne</span
+                        >
+                    </p>
+                </article>
+            </div>
         </main>
 
         <aside class="drawer" id="drawer" aria-label="Searchlight controls">
@@ -102,6 +133,22 @@
                                 <input type="color" id="color" />
                                 <output for="color"></output>
                             </p>
+                            <p class="field">
+                                <label for="shape">Shape</label>
+                                <select id="shape"></select>
+                            </p>
+                            <div class="custom" id="custom" hidden>
+                                <label for="draft"
+                                    >SVG path data, or a whole SVG</label
+                                >
+                                <textarea
+                                    id="draft"
+                                    rows="3"
+                                    spellcheck="false"
+                                    aria-describedby="draft-note"
+                                ></textarea>
+                                <p id="draft-note" role="status"></p>
+                            </div>
                             <p class="field">
                                 <label for="dia">Diameter</label>
                                 <input
@@ -165,6 +212,46 @@
                             </p>
                         </fieldset>
                     </div>
+
+                    <fieldset class="group" id="leaving">
+                        <legend>When the pointer leaves</legend>
+                        <p class="field">
+                            <label for="leave">Lights</label>
+                            <select id="leave">
+                                <option value="center">
+                                    return to the center
+                                </option>
+                                <option value="position">
+                                    return to a position
+                                </option>
+                                <option value="fade">fade out</option>
+                                <option value="stay">
+                                    stay where they are
+                                </option>
+                            </select>
+                        </p>
+                        <p class="field" data-for="position">
+                            <label for="across">From left</label>
+                            <input type="range" id="across" min="0" max="100" />
+                            <output for="across"></output>
+                        </p>
+                        <p class="field" data-for="position">
+                            <label for="down">From top</label>
+                            <input type="range" id="down" min="0" max="100" />
+                            <output for="down"></output>
+                        </p>
+                        <p class="field" data-for="center position">
+                            <label for="drift">Drift</label>
+                            <input
+                                type="range"
+                                id="drift"
+                                min="0"
+                                max="10000"
+                                step="100"
+                            />
+                            <output for="drift"></output>
+                        </p>
+                    </fieldset>
                 </form>
 
                 <section class="code" aria-label="Code">
@@ -208,7 +295,11 @@
                     ></span
                 >
                 <span class="credits"
-                    >Photo: <a href="https://unsplash.com">Unsplash</a></span
+                    >Photo:
+                    <a
+                        href="https://unsplash.com/photos/a-wave-in-the-ocean-v7joSaO5R1I"
+                        >Tobias Rademacher</a
+                    ></span
                 >
             </p>
             <p>
@@ -216,6 +307,7 @@
                     >A code kata by
                     <a href="https://github.com/bnjmnrsh">BnjmnRsh</a></span
                 >
+                <span class="version">SearchLights v0.1.0</span>
                 <a href="https://github.com/bnjmnrsh/searchlights"
                     >Get it on GitHub</a
                 >
