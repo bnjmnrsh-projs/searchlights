@@ -186,9 +186,11 @@ const HUE_STEP = 15
 const PREVIEW_TIME = 2000
 // The page needs this for the searchlights to be seen
 const CSS = `<style>
-    /* SearchLights adds a few basic styles of its own, which your CSS can
-       override. At a minimum, the page needs some height, and a background
-       to blend with. */
+    /* SearchLights adds a few basic
+       styles, which your own CSS can
+       override. At a minimum, the page
+       needs some height, and a
+       background to blend with. */
     body {
         min-height: 100vh;
         background: #222;
