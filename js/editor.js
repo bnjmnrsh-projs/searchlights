@@ -298,10 +298,11 @@ function update() {
     const before = canvases().map((el) => getComputedStyle(el).translate)
     instance?._destroy()
     canvases().forEach((el) => el.remove())
+    page.querySelector('[data-sl]')?.remove()
 
     const options = {}
     if (method === 'html') {
-        page.insertAdjacentHTML('afterbegin', canvasMarkup())
+        page.insertAdjacentHTML('afterbegin', markup())
     } else {
         Object.assign(options, leaveOptions(), {
             aSrchLtElsOpts: lights.map((item) =>
@@ -476,22 +477,31 @@ ${indent(items.join('\n'), 16)}
 ${CSS}`
 }
 
-function canvasMarkup() {
-    // The last element in the page is the one on top
-    return [...lights]
-        .reverse()
-        .map((item) => {
-            const lines = [
-                ...settings(item),
-                ...Object.entries(leaveOptions()),
-            ].map(([name, value]) => `    data-${name}="${value}"`)
-            return `<canvas\n    class="searchlight"\n${lines.join('\n')}\n    hidden\n></canvas>`
-        })
+// Write data attributes, one to a line
+const attributes = (entries) =>
+    entries
+        .map(([name, value]) => `    data-sl-${name}="${value}"`)
         .join('\n')
+
+// The canvases, in a wrapper with the options they share
+function markup() {
+    // The last element in the page is the one on top
+    const items = [...lights]
+        .reverse()
+        .map(
+            (item) =>
+                `<canvas\n    class="searchlight"\n${attributes(settings(item))}\n    hidden\n></canvas>`,
+        )
+    return `<div
+    data-sl
+${attributes(Object.entries(leaveOptions()))}
+>
+${indent(items.join('\n'), 4)}
+</div>`
 }
 
 function htmlCode() {
-    return `${canvasMarkup()}
+    return `${markup()}
 
 <script src="searchlights.js"></script>
 <script>
