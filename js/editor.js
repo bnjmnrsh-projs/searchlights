@@ -161,7 +161,16 @@ const BLENDS = [
     'color',
     'luminosity',
 ]
-const EASINGS = ['ease-out', 'ease', 'ease-in', 'ease-in-out', 'linear']
+const EASINGS = {
+    'ease-out': 'ease-out',
+    ease: 'ease',
+    'ease-in': 'ease-in',
+    'ease-in-out': 'ease-in-out',
+    linear: 'linear',
+    Overshoot: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+    Bounce: 'linear(0, 0.06, 0.25 18%, 1 36%, 0.81, 0.75, 0.81, 1 73%, 0.95, 0.94, 0.95, 1 91%, 0.98, 1)',
+    Steps: 'steps(5)',
+}
 const FIELDS = [
     'color',
     'dia',
@@ -415,6 +424,18 @@ function hasSize(data) {
     return width > 0 && height > 0
 }
 
+// * Easing
+
+// Any CSS easing function, or nothing if the browser doesn't know it
+function readEasing(text) {
+    const easing = text.trim().replace(/\s+/g, ' ')
+    return /^[a-z\d\s.,%()+-]+$/i.test(easing) &&
+        !/var\(/i.test(easing) &&
+        window.CSS.supports('transition-timing-function', easing)
+        ? easing
+        : undefined
+}
+
 // * Colors
 
 // The same color, further around the color wheel
@@ -546,6 +567,19 @@ function showValues() {
             ? 'No path data found, so this one is a circle.'
             : ''
 
+    const isOwnEasing = item.curve !== undefined
+    $('easing').value = isOwnEasing
+        ? CUSTOM
+        : Object.keys(EASINGS).find((name) => EASINGS[name] === item.easing)
+    $('own-easing').hidden = !isOwnEasing
+    if (isOwnEasing && $('curve').value !== item.curve) {
+        $('curve').value = item.curve
+    }
+    $('curve-note').textContent =
+        isOwnEasing && !item.easing
+            ? 'Not an easing function, so this one uses ease-out.'
+            : ''
+
     $('lights').children[current].style.setProperty('--swatch', item.color)
     $('current').previousElementSibling.style.setProperty(
         '--swatch',
@@ -619,6 +653,14 @@ $('controls').addEventListener('input', (e) => {
     } else if (id === 'draft') {
         item.draft = value
         item.shape = readPath(value)
+    } else if (id === 'easing') {
+        // Start from the last function, so there is something to change
+        const last = item.easing?.includes('(') ? item.easing : EASINGS.Overshoot
+        item.curve = value === CUSTOM ? last : undefined
+        item.easing = item.curve ?? EASINGS[value]
+    } else if (id === 'curve') {
+        item.curve = value
+        item.easing = readEasing(value)
     } else if (['acrossUnit', 'downUnit'].includes(id)) {
         changeUnit(id.replace('Unit', ''), value)
     } else {
@@ -630,7 +672,7 @@ $('controls').addEventListener('input', (e) => {
 })
 
 $('controls').addEventListener('change', (e) => {
-    if (['timing', 'easing'].includes(e.target.id)) sweep()
+    if (['timing', 'easing', 'curve'].includes(e.target.id)) sweep()
     if (e.target.id === 'drift') sweep(true)
 })
 
@@ -721,7 +763,7 @@ reducedMotion.addEventListener('change', () => {
 
 fillSelect('preset', Object.keys(PRESETS))
 fillSelect('blend', BLENDS)
-fillSelect('easing', EASINGS)
+fillSelect('easing', [...Object.keys(EASINGS), CUSTOM])
 fillSelect('shape', [...Object.keys(SHAPES), CUSTOM])
 usePreset('Warm white')
 showMotion()
