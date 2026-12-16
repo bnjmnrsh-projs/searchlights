@@ -29,6 +29,7 @@ const LEAVING = {
     downSide: 'top',
     downUnit: '%',
     drift: 2500,
+    driftEasing: 'ease-in-out',
 }
 
 // Each has a list of lights, the first one on top, and what they do when the pointer leaves
@@ -161,7 +162,16 @@ const BLENDS = [
     'color',
     'luminosity',
 ]
-const EASINGS = ['ease-out', 'ease', 'ease-in', 'ease-in-out', 'linear']
+const EASINGS = {
+    'ease-out': 'ease-out',
+    ease: 'ease',
+    'ease-in': 'ease-in',
+    'ease-in-out': 'ease-in-out',
+    linear: 'linear',
+    Overshoot: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+    Bounce: 'linear(0, 0.06, 0.25 18%, 1 36%, 0.81, 0.75, 0.81, 1 73%, 0.95, 0.94, 0.95, 1 91%, 0.98, 1)',
+    Steps: 'steps(5)',
+}
 const FIELDS = [
     'color',
     'dia',
@@ -231,11 +241,19 @@ function light(color, options) {
 
 // * Running the plugin
 
+// Do the lights drift back when the pointer leaves?
+const isDrifting = () => ['center', 'position'].includes(leaving.leave)
+
 // The plugin's own settings for when the pointer leaves
 function leaveOptions() {
-    const { leave, drift } = leaving
-    if (leave === 'position') return { leave: position(), drift }
-    return leave === 'center' ? { leave, drift } : { leave }
+    const { leave, drift, driftEasing } = leaving
+    if (!isDrifting()) return { leave }
+    return {
+        leave: leave === 'position' ? position() : leave,
+        drift,
+        // Left out if it isn't an easing function
+        ...(driftEasing && { driftEasing }),
+    }
 }
 
 // The position as CSS. The sides are only needed if they aren't the usual ones.
@@ -316,7 +334,7 @@ function update() {
         options,
     })
 
-    if (['center', 'position'].includes(leaving.leave)) {
+    if (isDrifting()) {
         carryOn(before)
         return
     }
@@ -415,6 +433,18 @@ function hasSize(data) {
     return width > 0 && height > 0
 }
 
+// * Easing
+
+// Any CSS easing function, or nothing if the browser doesn't know it
+function readEasing(text) {
+    const easing = text.trim().replace(/\s+/g, ' ')
+    return /^[a-z\d\s.,%()+-]+$/i.test(easing) &&
+        !/var\(/i.test(easing) &&
+        window.CSS.supports('transition-timing-function', easing)
+        ? easing
+        : undefined
+}
+
 // * Colors
 
 // The same color, further around the color wheel
@@ -477,9 +507,14 @@ ${indent(items.join('\n'), 16)}
 ${CSS}`
 }
 
-// Write data attributes, one to a line
+// Write data attributes, one to a line. They have no capitals,
+// so driftEasing is data-sl-drift-easing.
 const attributes = (entries) =>
     entries
+        .map(([name, value]) => [
+            name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`),
+            value,
+        ])
         .map(([name, value]) => `    data-sl-${name}="${value}"`)
         .join('\n')
 
@@ -515,13 +550,29 @@ ${CSS}`
 
 function showField(name, value) {
     const input = $(name)
-    input.value = value
+    input.value = value ?? ''
     if (input.type === 'range') {
         const done = (input.value - input.min) / (input.max - input.min)
         input.style.setProperty('--fill', `${done * 100}%`)
     }
     const output = document.querySelector(`output[for="${name}"]`)
     if (output) output.textContent = value + (UNITS[name] ?? '')
+}
+
+// Show an easing in its menu, and in the box for your own.
+// The text in the box is kept under the same name with Draft on the end.
+function showEasing(name, owner, fallback) {
+    const easing = owner[name]
+    const draft = owner[`${name}Draft`]
+    const isCustom = draft !== undefined
+    $(name).value = isCustom
+        ? CUSTOM
+        : Object.keys(EASINGS).find((key) => EASINGS[key] === easing)
+    $(`${name}-custom`).hidden = !isCustom
+    const box = $(`${name}Draft`)
+    if (isCustom && box.value !== draft) box.value = draft
+    $(`${name}-note`).textContent =
+        isCustom && !easing ? `Not an easing function, so ${fallback}.` : ''
 }
 
 function showValues() {
@@ -545,6 +596,10 @@ function showValues() {
         isCustom && !item.shape
             ? 'No path data found, so this one is a circle.'
             : ''
+
+    showEasing('easing', item, 'this one uses ease-out')
+    showEasing('driftEasing', leaving, 'they use ease-in-out')
+    if (!isDrifting()) $('driftEasing-custom').hidden = true
 
     $('lights').children[current].style.setProperty('--swatch', item.color)
     $('current').previousElementSibling.style.setProperty(
@@ -619,6 +674,18 @@ $('controls').addEventListener('input', (e) => {
     } else if (id === 'draft') {
         item.draft = value
         item.shape = readPath(value)
+    } else if (['easing', 'driftEasing'].includes(id)) {
+        const owner = id in leaving ? leaving : item
+        // Start from the last function, so there is something to change
+        const last = owner[id]?.includes('(') ? owner[id] : EASINGS.Overshoot
+        const draft = value === CUSTOM ? last : undefined
+        owner[`${id}Draft`] = draft
+        owner[id] = draft ?? EASINGS[value]
+    } else if (['easingDraft', 'driftEasingDraft'].includes(id)) {
+        const name = id.replace('Draft', '')
+        const owner = name in leaving ? leaving : item
+        owner[id] = value
+        owner[name] = readEasing(value)
     } else if (['acrossUnit', 'downUnit'].includes(id)) {
         changeUnit(id.replace('Unit', ''), value)
     } else {
@@ -630,8 +697,9 @@ $('controls').addEventListener('input', (e) => {
 })
 
 $('controls').addEventListener('change', (e) => {
-    if (['timing', 'easing'].includes(e.target.id)) sweep()
-    if (e.target.id === 'drift') sweep(true)
+    const { id } = e.target
+    if (['timing', 'easing', 'easingDraft'].includes(id)) sweep()
+    if (['drift', 'driftEasing', 'driftEasingDraft'].includes(id)) sweep(true)
 })
 
 $('add').addEventListener('click', () => {
@@ -721,7 +789,8 @@ reducedMotion.addEventListener('change', () => {
 
 fillSelect('preset', Object.keys(PRESETS))
 fillSelect('blend', BLENDS)
-fillSelect('easing', EASINGS)
+fillSelect('easing', [...Object.keys(EASINGS), CUSTOM])
+fillSelect('driftEasing', [...Object.keys(EASINGS), CUSTOM])
 fillSelect('shape', [...Object.keys(SHAPES), CUSTOM])
 usePreset('Warm white')
 showMotion()
