@@ -200,15 +200,17 @@
                                 <label for="easing">Easing</label>
                                 <select id="easing"></select>
                             </p>
-                            <div class="custom" id="own-easing" hidden>
-                                <label for="curve">CSS easing function</label>
+                            <div class="custom" id="easing-custom" hidden>
+                                <label for="easingDraft"
+                                    >CSS easing function</label
+                                >
                                 <textarea
-                                    id="curve"
+                                    id="easingDraft"
                                     rows="3"
                                     spellcheck="false"
-                                    aria-describedby="curve-note"
+                                    aria-describedby="easing-note"
                                 ></textarea>
-                                <p id="curve-note" role="status"></p>
+                                <p id="easing-note" role="status"></p>
                             </div>
                             <p class="field">
                                 <label for="zindex">Z-index</label>
@@ -293,6 +295,22 @@
                             />
                             <output for="drift"></output>
                         </p>
+                        <p class="field" data-for="center position">
+                            <label for="driftEasing">Easing</label>
+                            <select id="driftEasing"></select>
+                        </p>
+                        <div class="custom" id="driftEasing-custom" hidden>
+                            <label for="driftEasingDraft"
+                                >CSS easing function</label
+                            >
+                            <textarea
+                                id="driftEasingDraft"
+                                rows="3"
+                                spellcheck="false"
+                                aria-describedby="driftEasing-note"
+                            ></textarea>
+                            <p id="driftEasing-note" role="status"></p>
+                        </div>
                     </fieldset>
                 </form>
 
@@ -349,7 +367,7 @@
                     >A code kata by
                     <a href="https://github.com/bnjmnrsh">BnjmnRsh</a></span
                 >
-                <span class="version">SearchLights v0.2.0</span>
+                <span class="version">SearchLights v0.3.0</span>
                 <a href="https://github.com/bnjmnrsh/searchlights"
                     >Get it on GitHub</a
                 >
